@@ -263,6 +263,8 @@ details.panel{align-self:start}
   .list-item,tr{break-inside:avoid}
 }
 </style>
+<link rel="stylesheet" href="../../../assets/css/radial-reveal.css">
+<script src="../../../assets/js/radial-reveal.js"></script>
 </head>
 <body>
 <header class="topbar">
@@ -1092,7 +1094,7 @@ function setCorruption(value){ch().corruption.current=clamp(value,0,999);save();
 function formatNumber(value){return Number.isInteger(value)?String(value):Number(value).toFixed(1)}
 function addCharacter(){const character=blankCharacter(`Agente ${state.characters.length+1}`);state.characters.push(character);state.activeId=character.id;activeTab='perfil';save();render()}
 function selectCharacter(id){state.activeId=id;save();render()}
-function toggleTheme(){state.theme=state.theme==='dark'?'light':'dark';writeTheme(state.theme);save();render()}
+function toggleTheme(){withRadialReveal(()=>{state.theme=state.theme==='dark'?'light':'dark';writeTheme(state.theme);save();render()})}
 function goHome(){save();const url=new URL('../../../',location.href);if(url.protocol==='file:')url.pathname+='index.html';location.assign(url.href)}
 function openDialog(title,body,actions){document.getElementById('dialogTitle').textContent=title;document.getElementById('dialogBody').innerHTML=body;document.getElementById('dialogActions').innerHTML=actions;document.getElementById('dialogModal').classList.add('open')}
 function closeDialog(){document.getElementById('dialogModal').classList.remove('open');pendingImport=null}
