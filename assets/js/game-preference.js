@@ -19,11 +19,7 @@
   document.addEventListener('change', event => {
     if (!event.target.matches('#gamePicker input[name="game"]')) return;
     const game = normalize(event.target.value);
-    if (document.startViewTransition && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-      document.startViewTransition(() => display(game));
-    } else {
-      display(game);
-    }
+    withRadialReveal(() => display(game));
     try { localStorage.setItem(key, game); } catch {}
   });
   window.addEventListener('pageshow', sync);

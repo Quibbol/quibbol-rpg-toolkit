@@ -1,0 +1,22 @@
+/* El nuevo tema o sistema se revela desde el centro. */
+@property --reveal-radius{
+  syntax:"<percentage>";
+  inherits:false;
+  initial-value:125%;
+}
+@media(prefers-reduced-motion:no-preference){
+  ::view-transition-group(root),::view-transition-old(root){animation:none}
+  ::view-transition-old(root),::view-transition-new(root){
+    mix-blend-mode:normal;
+  }
+  ::view-transition-new(root){
+    mask-image:radial-gradient(circle farthest-corner at center,
+      #000 calc(var(--reveal-radius) - 25%),transparent var(--reveal-radius));
+    animation:radial-reveal 450ms cubic-bezier(.25,.55,.3,1) both;
+  }
+  @keyframes radial-reveal{
+    from{--reveal-radius:0%}
+    to{--reveal-radius:125%}
+  }
+}
+html.revealing *,html.revealing *::before,html.revealing *::after{transition:none!important}
