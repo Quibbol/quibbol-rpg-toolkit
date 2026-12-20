@@ -816,32 +816,6 @@
     }
 
   
-    @keyframes ulpe-theme-fade-out{
-      from{opacity:1}
-      to{opacity:0}
-    }
-    @keyframes ulpe-theme-fade-in{
-      from{opacity:0}
-      to{opacity:1}
-    }
-    ::view-transition-old(root){
-      animation:ulpe-theme-fade-out .24s ease both;
-    }
-    ::view-transition-new(root){
-      animation:ulpe-theme-fade-in .24s ease both;
-    }
-    html.theme-fallback,
-    html.theme-fallback body,
-    html.theme-fallback header{
-      transition:background-color .24s ease,color .24s ease,border-color .24s ease;
-    }
-    html.theme-switching *,
-    html.theme-switching *::before,
-    html.theme-switching *::after{
-      transition:none!important;
-    }
-
-  
     .world-title-editor{
       display:flex;
       align-items:center;
@@ -1812,6 +1786,8 @@ body.npc-codex-open .npc-codex-button{
   @media(max-width:620px){.import-conflict-actions{display:grid;grid-template-columns:1fr}.import-conflict-actions button{width:100%}}
 </style>
 <link rel="stylesheet" href="../../assets/css/imperium-theme.css">
+<link rel="stylesheet" href="../../assets/css/radial-reveal.css">
+<script src="../../assets/js/radial-reveal.js"></script>
 <script src="../../assets/js/game-preference.js"></script>
 </head>
 <body>
@@ -2294,15 +2270,13 @@ function goToMainMenu(){
   window.location.assign(menuUrl.href);
 }
 function toggleTheme(){
-  const root = document.documentElement;
-  root.classList.add("theme-switching");
-  currentTheme = currentTheme === "dark" ? "light" : "dark";
-  state.settings.theme = currentTheme;
-  writeThemePreference(currentTheme);
-  autoSave();
-  applyTheme();
-  void root.offsetWidth;
-  requestAnimationFrame(()=>root.classList.remove("theme-switching"));
+  withRadialReveal(()=>{
+    currentTheme = currentTheme === "dark" ? "light" : "dark";
+    state.settings.theme = currentTheme;
+    writeThemePreference(currentTheme);
+    autoSave();
+    applyTheme();
+  });
 }
 
 
