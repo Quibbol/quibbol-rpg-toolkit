@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quibbol.github.io/quibbol-rpg-toolkit/schemas/imperium-maledictum-character-v1.schema.json",
+  "title": "Quibbol's RPG Toolkit - Personaje de Imperium Maledictum v1",
+  "type": "object",
+  "required": ["character", "_quibbolRpgToolkit"],
+  "properties": {
+    "_quibbolRpgToolkit": {
+      "type": "object",
+      "required": ["application", "formatVersion", "module", "system", "entity", "schemaVersion"],
+      "properties": {
+        "application": {"const": "quibbol-rpg-toolkit"},
+        "formatVersion": {"type": "integer", "minimum": 1},
+        "module": {"const": "character-sheet"},
+        "system": {"const": "imperium-maledictum"},
+        "entity": {"const": "character"},
+        "schemaVersion": {"const": 1},
+        "exportedAt": {"type": "string", "format": "date-time"}
+      },
+      "additionalProperties": true
+    },
+    "character": {
+      "type": "object",
+      "required": ["id", "name", "attributes", "skills"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "name": {"type": "string"},
+        "attributes": {"type": "object"},
+        "skills": {"type": "object"},
+        "specialisations": {"type": "array"},
+        "weapons": {"type": "array"},
+        "armour": {"type": "array"},
+        "inventory": {"type": "array"},
+        "talents": {"type": "array"},
+        "influence": {"type": "array"},
+        "patron": {"type": "object"}
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

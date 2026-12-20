@@ -7,6 +7,7 @@ Aplicación web local para gestionar herramientas de partidas y fichas de distin
 - index.html: menú principal.
 - tools/worldbuilding/: Panel de Mundo independiente de cualquier sistema.
 - systems/dnd-5e-2024/character/: ficha de personaje de D&D 5e 2024.
+- systems/imperium-maledictum/character/: ficha de personaje de Imperium Maledictum.
 - assets/: recursos y utilidades compartidas.
 - schemas/: contratos de las nuevas exportaciones JSON.
 
