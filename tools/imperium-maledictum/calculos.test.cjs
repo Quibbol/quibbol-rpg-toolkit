@@ -1,0 +1,257 @@
+// Ejecutar con node tools/imperium-maledictum/calculos.test.cjs
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const assert = require('node:assert/strict');
+const file = path.resolve(__dirname, '../../systems/imperium-maledictum/character/index.html');
+const html = fs.readFileSync(file, 'utf8');
+const script = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)]
+  .map(match => match[1]).find(code => code.includes('function totalAttribute('));
+assert.ok(script, 'No se encontró la ficha');
+const view = {
+  dataset:{}, setAttribute(){}, querySelector(){}, addEventListener(){},
+  classList:{add(){},remove(){}}
+};
+const data = new Map();
+const context = {
+  assert, console, crypto:require('node:crypto'), structuredClone,
+  requestAnimationFrame:fn=>fn(), window:{addEventListener(){}},
+  document:{documentElement:view,getElementById:()=>view,querySelectorAll:()=>[],addEventListener(){}},
+  localStorage:{getItem:key=>data.get(key)??null,setItem:(key,value)=>data.set(key,value)}
+};
+function checkRules(){
+  let c=ch();
+  assert.equal(pointBudget(c),90);
+  const migrated=normalizeCharacter({origin:"Mundo agrícola",faction:"Astra Militarum",
+    creation:{autoBonuses:true,originChoice:"tgh",factionChoice:"str",
+      factionAdvances:{"Astra Militarum":{Atletismo:2,Fortaleza:1}}},skills:{Atletismo:{advances:1}}});
+  assert.equal(totalAttribute("str",migrated),40);
+  assert.equal(skillTotal("Atletismo",migrated),55);
+  migrated.origin="Otro mundo";
+  migrated.faction="Nueva orden";
+  const restored=normalizeCharacter(JSON.parse(JSON.stringify(migrated)));
+  assert.equal(totalAttribute("str",restored),40);
+  assert.equal(skillTotal("Atletismo",restored),55);
+  assert.equal(bonusUsage(c).remaining,4);
+  for(const key of ["str","str","str"])changeBonus("attributes",key,1);
+  assert.equal(totalAttribute("str"),40);
+  assert.equal(bonusUsage(c).remaining,2);
+  for(const key of ["ag","int","per"])changeBonus("attributes",key,1);
+  assert.equal(bonusUsage(c).remaining,0);
+  assert.equal(totalAttribute("per"),30);
+  changeBonus("skills","Atletismo",1);
+  assert.equal(skillTotal("Atletismo"),45);
+  changeBonus("skills","Atletismo",-1);
+  changeBonus("attributes","int",-1);
+  assert.equal(bonusUsage(c).remaining,1);
+  changeBonus("attributes","int",1);
+  c.creation.expandedBonuses=true;
+  changeBonus("attributes","str",1);
+  assert.equal(totalAttribute("str"),45);
+  assert.equal(bonusUsage(c).used,5);
+  assert.equal(loadState().characters[0].creation.expandedBonuses,true);
+  c.creation.expandedBonuses=false;
+  save();state=loadState();c=ch();
+  assert.equal(totalAttribute("str"),45);
+  assert.ok(bonusUsage(c).over);
+  for(const key of ["str","str","str","ag","int"])changeBonus("attributes",key,-1);
+  assert.equal(bonusUsage(c).remaining,4);
+  assert.ok(!renderAttributes(c).includes("Permitir valores superiores"));
+  assert.ok(renderCreation(c).includes("Permitir valores superiores"));
+  for(const key of Object.keys(ATTRIBUTES)){
+    changeBonus("attributes",key,1);
+    assert.equal(totalAttribute(key),35);
+    changeBonus("attributes",key,-1);
+  }
+  for(const [name] of SKILLS){
+    changeBonus("skills",name,1);
+    assert.equal(skillTotal(name),35);
+  }
+  for(const [name] of SKILLS)changeBonus("skills",name,-1);
+  c.xp={current:1250,spent:80};
+  changeCreationXp("randomOrigin",true);
+  assert.equal(c.xp.current,1275);
+  changeCreationXp("randomFaction",true);
+  changeCreationXp("patronRole",true);
+  assert.equal(c.xp.current,1400);
+  changeCreationXp("method","ordered");
+  assert.equal(c.xp.current,1450);
+  changeCreationXp("method","arranged");
+  assert.equal(c.xp.current,1425);
+  changeCreationXp("randomOrigin",false);
+  assert.equal(c.xp.current,1400);
+  state=loadState();c=ch();
+  changeCreationXp("randomOrigin",true);
+  changeCreationXp("method","ordered");
+  changeCreationXp("method","ordered");
+  assert.equal(creationXp(c),200);
+  assert.deepEqual({...c.xp},{current:1450,spent:80});
+  c.xp.current=10;
+  changeCreationXp("randomFaction",false);
+  assert.equal(c.creation.randomFaction,true);
+  assert.equal(c.xp.current,10);
+  c.xp.current=1450;
+  c.origin="Mundo agrícola";c.faction="Astra Militarum";c.role="Guerrero";
+  assert.equal(totalAttribute("str"),30);
+  for(const key of ["str","str","tgh","tgh"])changeBonus("attributes",key,1);
+  assert.equal(totalAttribute("str"),40);assert.equal(woundsMax(),15);assert.equal(criticalMax(),4);
+  for(let i=0;i<3;i++)changeBonus("skills","Atletismo",1);
+  assert.equal(skillTotal("Atletismo"),50);
+  assert.equal(specialisationTotal({skill:"Atletismo",advances:1}),55);
+  setSkill("Atletismo",3);
+  assert.equal(c.skills.Atletismo.advances,1);
+  c.origin="Nueva colonia";c.faction="Orden de expansión";c.role="Vigía";
+  save();state=loadState();c=ch();
+  assert.equal(c.faction,"Orden de expansión");
+  assert.equal(skillTotal("Atletismo"),55);
+  assert.deepEqual({...c.xp},{current:1450,spent:80});
+  changeBonus("skills","Atletismo",-1);
+  assert.equal(skillTotal("Atletismo"),50);
+  assert.equal(corruptionThreshold(),7);assert.equal(initiative(),6);
+  c.attributes.ag.base=42;c.skills.Reflejos.advances=4;
+  assert.equal(specialisationTotal({skill:"Reflejos",advances:1}),67);
+  c.attributes.ag.base=59;c.attributes.ag.advances=4;assert.equal(totalAttribute("ag"),60);
+  c.creation.exceptional=true;assert.equal(totalAttribute("ag"),63);
+  for(const [v,cost] of [[24,20],[25,25],[30,30],[35,40],[40,60],[45,80],[50,110],[55,140],[60,180],[65,220],[70,270],[75,320],[80,"—"]]){
+   c.attributes.per.base=v;assert.equal(nextAttributeCost("per",c),cost);
+  }
+  const legacy=normalizeCharacter({origin:"Mundo agrícola",attributes:{str:{base:50,bonus:5,advances:7}}});
+  assert.equal(totalAttribute("str",legacy),62);
+  c.wounds.maxOverride=16;c.wounds.current=12;assert.equal(recordWounds(c,c.wounds.current+6),2);assert.equal(c.wounds.current,16);
+  c.criticalWounds=[{treated:true},{noTreatment:true},{treated:false}];assert.equal(untreatedCritical(),1);
+  assert.equal(manifestationCharge(4,false,-2),2);assert.equal(manifestationCharge(1,false,-3),1);
+  assert.equal(manifestationCharge(4,true,0,6),10);assert.equal(manifestationCharge(4,false,0),0);
+  c.talents.push({name:"Porteador"},{name:"Psíquico autorizado"});assert.equal(warpThreshold(),6);
+  c.psychic.powers.push({maintained:true,warpCharge:"2"},{maintained:true,warpCharge:"3"});setWarp(0);assert.equal(c.psychic.warpCurrent,5);
+  c.packWorn=true;assert.equal(encumbranceMax(),16);
+  c.armour.push({locations:"Todas",packed:4,carried:true,encumbrance:3});c.countSmall=true;c.inventory.push({qty:10,equipped:true,encumbrance:0});
+  assert.equal(encumbranceCurrent(),5);assert.equal(loadWarning(16,16),"");assert.match(loadWarning(17,16),/Sobrecargado/);assert.match(loadWarning(33,16),/Retenido/);
+  addSpecialisation();addWeapon();creationOpen=true;
+  for(const tab of Object.keys(pages)){activeTab=tab;render();assert.ok(!document.documentElement.innerHTML.includes("undefined"),tab)}
+  save();c=loadState().characters[0];assert.equal(totalAttribute("str",c),40);assert.equal(warpFloor(c),5);assert.equal(encumbranceCurrent(c),5);
+  c.armour[0].carried=false;
+  c.armour[0].powered=true;
+  assert.equal(totalAttribute("str",c),50);
+  assert.equal(nextAttributeCost("str",c),60);
+  assert.equal(encumbranceCurrent(c),1);
+  assert.equal(currentWounds(c),16);
+  const agent=ch();
+  agent.corruption=normalizeCharacter({corruption:{current:2,notes:"Anteriores"}}).corruption;
+  assert.equal(agent.corruption.mutations.length,0);
+  addMutation();
+  editMutation(0,"name","Ojos <rojos>");
+  editMutation(0,"effect","Visión nocturna");
+  assert.ok(mutationCards(agent).includes("&lt;rojos&gt;"));
+  addMutation();
+  moveList("corruption.mutations",0,1);
+  removeList("corruption.mutations",0);
+  const savedCorruption=loadState().characters[0].corruption;
+  assert.equal(savedCorruption.notes,"Anteriores");
+  assert.equal(savedCorruption.current,2);
+  assert.deepEqual(savedCorruption.mutations,[{name:"Ojos <rojos>",effect:"Visión nocturna",open:true}]);
+  agent.corruption.current=0;
+  const amount=quickElement("corruptionAmount");
+  amount.reportValidity=()=>true;
+  amount.valueAsNumber=corruptionThreshold(agent)+1;
+  adjustCorruption(1);
+  assert.equal(loadState().characters[0].corruption.current,corruptionThreshold(agent)+1);
+  amount.valueAsNumber++;
+  adjustCorruption(-1);
+  assert.equal(agent.corruption.current,0);
+  setCondition("Fatigado",2);
+  setCondition("Tumbado",1);
+  assert.equal(loadState().characters[0].conditions.Fatigado,2);
+  setCondition("Tumbado",0);
+  assert.equal(Object.keys(agent.conditions).length,1);
+  assert.equal(Object.keys(CONDITIONS).length,13);
+  adjustFate(-1);
+  assert.equal(agent.fate.current,2);
+  adjustFate(1);
+  assert.equal(agent.fate.current,3);
+  quickElement("burnConfirm").hidden=true;
+  burnFate();
+  assert.equal(agent.fate.total,3);
+  quickElement("burnConfirm").hidden=false;
+  burnFate();
+  assert.equal(agent.fate.current,2);
+  assert.equal(agent.fate.burned,1);
+  adjustFate(-1);
+  restoreSession();
+  assert.equal(agent.fate.current,2);
+  assert.equal(loadState().characters[0].fate.burned,1);
+  adjustFate(-1);
+  recoverBurnedFate();
+  recoverBurnedFate();
+  assert.deepEqual({...loadState().characters[0].fate},{total:3,current:2,burned:0});
+  restoreSession();
+  assert.equal(agent.fate.current,3);
+  const zones=updatedLocations("Brazos y piernas","Cabeza",true);
+  assert.equal(armourZones(zones).length,5);
+  assert.equal(updatedLocations("Especial, Cabeza","Cabeza",false),"Especial");
+  assert.equal(armourZones(updatedLocations("","Todas",true)).length,6);
+  assert.equal(updatedLocations("Todas","Todas",false),"");
+  assert.equal(armourZones(updatedLocations("Todas","Brazo izquierdo",false)).length,5);
+  assert.equal(advancePrice(3),"Siguiente avance: 200 PX");
+}
+function checkPatrons(){
+  const original=state;
+  state=restoreLibrary({characters:[{name:"A",patronName:"Primero"}]});
+  const first=ch().patron;
+  first.notes="Historial";
+  activeTab="patron";
+  render();
+  const choose=id=>{
+    browsePatron(id);
+    linkSelectedPatron();
+  };
+  createPatron("Segundo");
+  assert.equal(ch().patron,first);
+  assert.equal(loadState().characters[0].patron.id,first.id);
+  const newId=selectedPatronId;
+  editPatron("name","Segundo editado");
+  editPatron("notes","Segundo historial");
+  addPatronContact();
+  updateList("patron.contacts",0,"name","Contacto");
+  assert.equal(first.contacts.length,0);
+  assert.equal(first.notes,"Historial");
+  assert.equal(ch().patronName,"Primero");
+  assert.equal(loadState().unassigned[0].contacts[0].name,"Contacto");
+  assert.match(renderPatron(ch()),/popovertarget="patronChoice".*onclick="browsePatron\(this.value\)"/s);
+  assert.equal(selectedPatron().id,newId);
+  assert.match(renderPatron(ch()),/>Vincular<.*Cambiar patrón/s);
+  assert.equal(ch().patron,first);
+  assert.ok(!renderPatron(ch()).includes('togglePatronPicker'));
+  choose(newId);
+  assert.equal(ch().patron.name,"Segundo editado");
+  assert.equal(ch().patron.notes,"Segundo historial");
+  assert.ok(!renderPatron(ch()).includes(">Vincular<"));
+  assert.equal(state.unassigned[0].id,first.id);
+  state=loadState();
+  addCharacter();
+  activeTab="patron";
+  browsePatron(first.id);
+  assert.ok(renderPatron(ch()).includes("Historial"));
+  assert.notEqual(ch().patron.id,first.id);
+  choose(first.id);
+  assert.equal(ch().patron.notes,"Historial");
+  const second=state.characters[0].patron;
+  choose(second.id);
+  renamePatron("Compartido");
+  assert.equal(state.characters[0].patronName,"Compartido");
+  createPatron("Tercero");
+  choose(selectedPatronId);
+  assert.equal(state.characters[0].patron,second);
+  deleteCharacter();
+  state=loadState();
+  render();
+  assert.equal(ch().patron.name,"Compartido");
+  assert.equal(patronsInLibrary().length,3);
+  choose(first.id);
+  assert.equal(ch().patron.notes,"Historial");
+  state=original;
+  save();
+}
+vm.runInNewContext(script+'\n('+checkPatrons.toString()+')()', {...context});
+vm.runInNewContext(script+'\n('+checkRules.toString()+')()',context);
+vm.runInNewContext(script+'\nassert.equal(totalAttribute("str"),40);', {...context});
+console.log('Imperium Maledictum · cálculos y recarga correctos');

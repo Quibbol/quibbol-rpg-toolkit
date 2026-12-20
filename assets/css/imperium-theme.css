@@ -1,0 +1,59 @@
+/* Paleta y fondo de Imperium Maledictum. Sin cambios de composición ni tipografía. */
+html[data-game="imperium-maledictum"][data-theme="dark"]{
+  --bg:#08150F;
+  --panel:#10231B;
+  --panel2:#19382B;
+  --surface:#0B1C15;
+  --deep:#050F0A;
+  --text:#E0EDE3;
+  --muted:#A1BFAF;
+  --accent:#63D991;
+  --accent2:#7c2e2e;
+  --border:#326347;
+  --danger:#F18478;
+  --good:#87E6AB;
+  --shadow:#0008;
+  --header-bg:#06110CF2;
+  --action-bg:#1B593D;
+  --action-border:#479969;
+}
+html[data-game="imperium-maledictum"][data-theme="light"]{
+  --bg:#F2E9D4;--panel:#FCF7E9;--panel2:#EFE4CE;--surface:#F8F0DE;--deep:#E5D7B9;
+  --text:#30271F;--muted:#665442;--accent:#782C36;--accent2:#7b293b;--border:#AE9671;
+  --danger:#A12820;--good:#426446;--shadow:#51391f1c;--header-bg:#FCF7E9F5;
+  --action-bg:var(--accent);--action-border:#60242C;
+}
+html[data-game="imperium-maledictum"]{
+  --card-bg:var(--panel);
+  --surface-input:var(--surface);
+  --surface-deep:var(--deep);
+  --ok:var(--good);
+}
+@media screen{
+  html[data-game="imperium-maledictum"][data-theme="light"] body{
+    --paper-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.48 .75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='%23fff' opacity='.22' filter='url(%23grain)' d='M0 0H170V170H0Z'/%3E%3C/svg%3E");
+    background:
+      var(--paper-grain),
+      radial-gradient(ellipse at 18% 0%,#FFF9E5A8,transparent 58%),
+      linear-gradient(90deg,#94612B24,transparent 10% 90%,#94612B24),var(--bg);
+    background-blend-mode:multiply,normal,normal;
+  }
+  html[data-game="imperium-maledictum"][data-theme="dark"] body{
+    background:
+      linear-gradient(90deg,#63d9910c 1px,transparent 1px) 0 0/24px 24px,
+      linear-gradient(#63d9910c 1px,transparent 1px) 0 0/24px 24px,
+      radial-gradient(circle at 78% 0,#63d99113,transparent 34rem),var(--bg);
+  }
+}
+html[data-game="imperium-maledictum"] :is(.seal,.content-creation-symbol){
+  background:var(--action-bg);
+}
+html[data-game="imperium-maledictum"][data-theme="light"] :is(.seal,.content-creation-symbol){
+  background:var(--deep);
+}
+html[data-game="imperium-maledictum"] :is(.primary,.floating-nav-link.active){
+  background:var(--action-bg)!important;
+  border-color:var(--action-border)!important;
+  color:#fff!important;
+}
+html[data-game="imperium-maledictum"] .mini-dot.filled{border-color:var(--accent)}
