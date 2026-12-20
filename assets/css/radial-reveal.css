@@ -12,7 +12,7 @@
   ::view-transition-new(root){
     mask-image:radial-gradient(circle farthest-corner at center,
       #000 calc(var(--reveal-radius) - 25%),transparent var(--reveal-radius));
-    animation:radial-reveal 450ms cubic-bezier(.25,.55,.3,1) both;
+    animation:radial-reveal 250ms cubic-bezier(.25,.55,.3,1) both;
   }
   @keyframes radial-reveal{
     from{--reveal-radius:0%}
