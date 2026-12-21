@@ -4,135 +4,34 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <!-- Favicon adaptativo según el esquema de color del navegador -->
-  <link rel="icon" type="image/png" media="(prefers-color-scheme: light)" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAI/UlEQVR4nOWbf4xdRRXHP293u0CXLttuAQHttkD41ZJdIpVAKoi0FirGFUNqhRQSiARDKSRYiJpQEn+jNIUo4UdQGn5Ita4/qmBqIzT80FJYUgEFbGkBFdjQ3e0P6GO7+/zjzHDPnTt37r2Pvbs1fpPJe2/mnJlz5s49c+aceTA+OBC4Rf2+HZg4TrKMOaYBfwW2qrpXgV7gmHGRaAzxWWAHUEMmwWKjqRsELhgHuUpHI7AcGEYUrQFrVfvvVf0IsBJoGlsRy8NU4I9ECtpyj6L5qaf9UeAjZQvXUHL/pwKbgM942vpSvlucZXjPKEGuD1DmBHwFeALoSGnPmgCAo4DHgOtHUa7ScTDwIMkl7ZZLFM+lOeh7gEPGQoEPg+OBv5GtTA04T/EtyMnzD2DWGOhRF7qBAfIpUkPsg8XsAny7gC+VrEshNAHfI78CtmjbML0O/juA5jIVy4OjEENXVPgacdd3Yp19PE26kS0dZwH/yRBQly3AKmR3ONrT35HAhYgTtIm40xQqffi32dJQAZYCQwGh9hklViJKTa1jnFZgLuJBrgP2Zoy3nPL9GlqBNR4B9gCPI7bgc6RvV1OQFbDE/P4CYjwBliH7fZr3NxGYY2h+h9/grgUm16FXLnQB/zQDDSJP5Xoj1AEBvgOQSVkNvA+8DEwy5XXg38iEtQAvIkt/HbDY1KWhEZiJTOhq5FWoAduBTxRXL4x5wF3AFWbQSgZ9BZmYO4k/qfeATkNzq6q/zdR1GhpbP2D6mJNzzJlGxruMzGOOjyGr4hX87+qVhm428t7a+mHgdNP21RTe15BX7Ngx0KMQDkGW6zrkKJtmqH5p6JuAZz3tm4EJhuaBQD81xMAuBdpL1SyABsRCrwJ2ewR0y3bEAIKskDS6ZYamDYkYZfW7FzGIFxJN3qhhBkmLPBNZhkX2/yGi5d1BeMLeJQqLzQaqBcZ5B/EOP+7IfITRpTAuJ35gAegvIJAt1yn+tTnoH1H0X6tjvH5H5gXAZYW1R97Drzt1vQWFeZjIen+5AN8iw1MBfltwzF5H5m8A9xdVvoIs89VOfU8BQd4keoWmmN95efuIvMdDgTcK8PY4Mv/CjJ21jcYw03T2ilO/IqcQw8A5iu/uAgrYcrfiP5P4thkqKxyZrfN2UpEJWGKYRoi7tdfkFOJGR/jQ9phWRoBPq36W5+S7RvG0qrGvKjIBeql/UtV35xDgMcRNBTmvv1iH8ra8hGSRQLbeP+Xg6Vbynqnqf5VX+Uai5EWN6OACch4IDf42EiOwWP4hlPetpsPJ3oK7FP3Vqr6f6MEEcarToY7ftwUGHiG+bZ5AdIQdQSzxpaY85PDuAG4CFiJb3xbVttf0ZXEe4VeqTdHe47TpMFwqljlMzzrt/SkD36xoKsirYNuuI4mfmbZdSDBVow05NerXSlvxm1Nk6Hf6cV3uZeTAIw5TlXjsrdcz8F+Iu6KXOe0bkWjuRuAZ09/niU/cTchJ8DfI+77Y6UM7MxPMmK4cvYqmmaQnqZ0sL5rxu6qnKJoekrOuXc3DELfU7cMKs4MoRlAzn5OIR3zOIBkofQexARYzSK7GHtV+ikeG3TiBVDeEdBr+IESX+r7NabscSW9brCA6+Gg0A+vNGFXgIlP/L+SMoIMqxyCBkpqqm0J8j3/VjK2hZesiiRYz/gdwJ+Ac/NArYLv6fjsSIrOYj7i8PtyInCC3IYosNPVDJK1zA+JMDTv1i4Bz1e81RgafbFpmjTQdAdiA37hsUDTdpu45oj0aJGa3JYXfvnsfBZ5y2hYgbq+OAp+NRIl9fW0lHlI/0MhSI+4D5NElhhbSj5+DRKulC7/l/n4Kb41oVfzZ0/ZN0/Zz83szEjQJpct+4Ix9vJGpy/xuMDL7eKukxBrnBwasEYWi2hALrdFJOExuU9zTkZzA0chNkBri2LQjr8Es4CCjwPpAf0NEsUWLxUQ+wLEZusy3TNoGaL/bB/tODSCRIN3HnYRvdHQggYp2JGw9GfHTQU6MjxqhBhHF1mTI02TG1LZjlZFNy5oGb9+bCM/at1M6W5LBV2bRbrrGdzL4nnYZ2sg+bv7BM9ARFMsIj3bZiRhWFw9n8O3DJFDssv0U2QcF37L6ifnsR+J5VST5sccMNGDadyJW3tIMETlclmaXEew9xCnaZ+ps/5pmr6HTNBpdGbo0IrnNX9uK2wjP2PPA+Rmd7k+Yi7jcIZ1u1QwvpBC9hqSech0j9zNUkHB5mm/yvCWyZ2x92upH9vWVyHJLw3eBG4iWpPtJoG20aKy8aWhGjuDfQuKLFjXE2YpFa6tIbP1Q8uMWwkutzPLjAnJORnIaOve4CCT4OIzsox0exkZkKT0J/JBkdLUBuHcclL+X5FmmgsQeFpKese4wug4b3bkDv9VsBa5FTl164PtJ3s1pwn9voKyyhqTjNYH4g+gDfgScmDIRXUb3BKYjS0XHBd2ynsiTs2hGfIWylV9H8um2EL9v7JZNiDE/OGUyAHFVVxH26d1OD3f6mEg8FDba5UmPElPIf1FrEHnqc3wTMAfJtBaJ4W8FjnP6aUVczdFW/jmS11+mI5cni/TzOOInpKKTyEjk6fBNkhnZqaT7FvWUl0iutpPJnzIbQR7uaRTALPK/ErtJZpKPJN0JKVK2I/8y0TibfGeQYaO4+4AKYQaRQxQarEoyHDbNKFCv8m+QvFN4AfG93FfeRx7eCYwipiET8W5g4BGSV9uPo1hm2JY+kgnNqwm/mlVE8VLvER2GpLwGAoKsJO6kdBLeVt0ySDyLUyGcZtttxtRpudLRboRKU+w+4g7T6cjRNUv5PUhS06KJ9PT6TkTx0v9aE8Ik5MaWL2npOkxzCduSKnFj2oLfuepDJr+0W6H1oAWZCHdrch2mbvw7yz7kzGHRjjg+muYtRHHXC92v0IxEaPVlSddhupi4MRshnvubgez9tn0bMrkHlSv66GICMhF/R5RwHSZ9I/RaVX8yki6rIX7EUsJ3kfd7NCJ/cdmMGC19h/cGUyzmGZrNhud/MRKVigqSCd6AP3/4RSTlvZgxuPc/3piH3AS1mM043e7+v8d/AduuVpDfAlPCAAAAAElFTkSuQmCC">
-  <link rel="icon" type="image/png" media="(prefers-color-scheme: dark)" href="data:image/png;base64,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">
+  <link rel="icon" type="image/png" media="(prefers-color-scheme: light)" href="assets/icons/favicon-light.png">
+  <link rel="icon" type="image/png" media="(prefers-color-scheme: dark)" href="assets/icons/favicon-dark.png">
   <title>Quibbol&rsquo;s RPG Toolkit</title>
-<script id="theme-bootstrap">
-(()=>{
-  const root=document.documentElement;
-  root.classList.add('theme-booting');
-  if(location.protocol!=='file:'&&/\/index\.html$/i.test(location.pathname)){
-    const cleanMenuUrl=new URL(location.href);
-    cleanMenuUrl.pathname=cleanMenuUrl.pathname.replace(/index\.html$/i,'');
-    history.replaceState(null,'',cleanMenuUrl.href);
-  }
-  const parse=raw=>{
-    if(!raw)return null;
-    try{const value=JSON.parse(raw);if(value&&(value.theme==='dark'||value.theme==='light'))return {theme:value.theme,updatedAt:Number(value.updatedAt)||0};}
-    catch(error){if(raw==='dark'||raw==='light')return {theme:raw,updatedAt:0};}
-    return null;
-  };
-  let fallback='dark';
-  try{const legacy=localStorage.getItem('appsRolMenuTheme');if(legacy==='light'||legacy==='dark')fallback=legacy;}catch(error){}
-  let stored=null;
-  try{stored=parse(localStorage.getItem('quibbolRpgToolkit:theme')??localStorage.getItem('appsRolTheme'));}catch(error){}
-  const windowValue=String(window.name||'');
-  const fromWindow=windowValue.startsWith('quibbolRpgToolkit:theme:')?parse(windowValue.slice('quibbolRpgToolkit:theme:'.length)):(windowValue.startsWith('appsRolTheme:')?parse(windowValue.slice('appsRolTheme:'.length)):null);
-  const newest=[stored,fromWindow].filter(Boolean).sort((a,b)=>b.updatedAt-a.updatedAt)[0];
-  const urlTheme=new URLSearchParams(location.search).get('theme');
-  root.dataset.theme=urlTheme==='light'||urlTheme==='dark'?urlTheme:(newest?.theme||fallback);
-})();
-</script>
-<style id="theme-bootstrap-style">html.theme-booting *,html.theme-booting *::before,html.theme-booting *::after{transition:none!important;animation:none!important}</style>
-  <style>
-    :root{
-      --bg:#111318;--panel:#1b1f27;--panel2:#232936;--surface:#171b22;--deep:#0e1117;
-      --text:#ece7dc;--muted:#a9adba;--accent:#d0a85c;--border:#343b49;
-      --shadow:rgba(0,0,0,.34);--header-bg:rgba(13,16,21,.94);color-scheme:dark;
-    }
-    html[data-theme="light"]{
-      --bg:#f3f0e8;--panel:#fff;--panel2:#f3efe5;--surface:#f7f3eb;--deep:#ece7dc;
-      --text:#292821;--muted:#68675f;--accent:#8f3048;--border:#cfc8b8;
-      --shadow:rgba(67,55,35,.16);--header-bg:rgba(251,249,243,.94);color-scheme:light;
-    }
-    *{box-sizing:border-box}
-    html,body{margin:0;min-height:100%}
-    body{
-      min-height:100vh;color:var(--text);font-family:Inter,"Segoe UI",Arial,sans-serif;
-      background:
-        radial-gradient(circle at 75% 0,color-mix(in srgb,var(--accent) 13%,transparent) 0,transparent clamp(260px,30vmax,580px)),
-        linear-gradient(135deg,#0002 25%,transparent 25%) 0 0/8px 8px,var(--bg);
-    }
-    button{font:inherit;color:var(--text);cursor:pointer}
-    .topbar{
-      position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
-      gap:18px;min-height:72px;padding:10px 22px;background:color-mix(in srgb,var(--header-bg) 91%,transparent);
-      border-bottom:1px solid var(--border);backdrop-filter:blur(15px);
-    }
-    .brand{display:flex;align-items:center;gap:12px;min-width:0}
-    .seal{
-      width:43px;height:43px;display:grid;place-items:center;flex:0 0 auto;overflow:hidden;
-      border:2px solid var(--accent);background:#5f4924;box-shadow:inset 0 0 0 3px var(--deep);
-      transform:rotate(45deg);
-    }
-    .seal img{width:29px;height:29px;object-fit:contain;transform:rotate(-45deg);filter:invert(1)}
-    html[data-theme="light"] .seal{background:#ead2d8;box-shadow:inset 0 0 0 3px var(--panel)}
-    html[data-theme="light"] .seal img{filter:none}
-    .brand h1{margin:0;font:800 20px/1 Georgia,serif;letter-spacing:.08em;text-transform:uppercase}
-    .brand small{display:block;margin-top:7px;color:var(--accent);font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-    .theme-toggle{
-      width:42px;height:42px;display:grid;place-items:center;padding:0;border:1px solid var(--border);
-      border-radius:3px;background:var(--panel2);font-size:17px;font-weight:800;transition:.18s ease;
-    }
-    .theme-toggle:hover{border-color:var(--accent);transform:translateY(-1px)}
-    main{width:min(1180px,calc(100% - 36px));margin:0 auto;padding:clamp(56px,9vh,110px) 0 70px}
-    .intro{max-width:760px;margin:0 auto 38px;text-align:center}
-    .eyebrow{margin:0 0 12px;color:var(--accent);font-size:11px;font-weight:900;letter-spacing:.18em;text-transform:uppercase}
-    .intro h2{margin:0;font:800 clamp(34px,5vw,58px)/1.03 Georgia,serif;letter-spacing:.025em}
-    .intro p{max-width:650px;margin:18px auto 0;color:var(--muted);font-size:16px;line-height:1.65}
-    .game-picker{display:grid;grid-template-columns:1fr 3fr;width:min(400px,100%);margin:24px auto 0;padding:4px;border:1px solid var(--border);border-radius:5px;background:var(--surface)}
-    .game-picker label{position:relative;display:flex;cursor:pointer}
-    .game-picker input{position:absolute;opacity:0;width:1px;height:1px}
-    .game-picker span{display:grid;place-items:center;width:100%;padding:11px 8px;font-size:15px;font-weight:700;border-radius:3px;border:1px solid transparent;color:var(--muted)}
-    .game-picker input:checked+span{color:var(--accent);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--panel))}
-    .game-picker label:hover span{color:var(--text)}
-    .game-picker input:focus-visible+span{outline:2px solid var(--text);outline-offset:2px}
-    .app-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:22px;max-width:960px;margin:auto}
-    /* Las dos fichas comparten celda y determinan su altura aunque solo una sea visible. */
-    .app-grid [data-sheet]{grid-area:1 / 2}
-    @media(max-width:760px){.app-grid [data-sheet]{grid-area:2 / 1}}
-    html:not([data-game="imperium-maledictum"]) [data-sheet="imperium-maledictum"],
-    html[data-game="imperium-maledictum"] [data-sheet="dnd-5e-2024"]{visibility:hidden}
-    html[data-game="imperium-maledictum"] .card-icon{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--accent) 18%,transparent))}
-    @media(max-width:480px){.game-picker span{padding:10px 6px;font-size:13px}}
-    .app-card{
-      position:relative;display:flex;min-height:350px;overflow:hidden;color:var(--text);text-decoration:none;
-      background:color-mix(in srgb,var(--panel2) 70%,var(--panel));border:1px solid var(--border);border-radius:5px;
-      box-shadow:0 22px 60px var(--shadow);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
-    }
-    .app-card:before{content:"";position:absolute;width:130px;height:130px;left:-90px;top:-90px;border:1px solid var(--accent);opacity:.32;transform:rotate(45deg)}
-    .app-card:after{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 48%,color-mix(in srgb,var(--accent) 7%,transparent));pointer-events:none}
-    .app-card:hover,.app-card:focus-visible{outline:0;border-color:var(--accent);transform:translateY(-5px);box-shadow:0 30px 75px var(--shadow)}
-    .card-content{position:relative;z-index:1;display:flex;flex-direction:column;width:100%;padding:32px}
-    .card-icon{
-      width:68px;height:68px;display:grid;place-items:center;margin-bottom:40px;color:var(--accent);
-      border:1px solid var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--surface));transform:rotate(45deg);
-    }
-    .card-icon svg{width:35px;height:35px;transform:rotate(-45deg);fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-    .role{margin:0 0 9px;color:var(--accent);font-size:10px;font-weight:900;letter-spacing:.15em;text-transform:uppercase}
-    .app-card h3{margin:0;font:800 29px/1.1 Georgia,serif;letter-spacing:.035em}
-    .app-card p{margin:15px 0 28px;color:var(--muted);line-height:1.6}
-    .launch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:20px;border-top:1px solid var(--border);font-size:12px;font-weight:900;letter-spacing:.11em;text-transform:uppercase}
-    .launch span:last-child{color:var(--accent);font-size:20px;transition:transform .2s ease}.app-card:hover .launch span:last-child{transform:translateX(4px)}
-    footer{padding:0 18px 28px;color:var(--muted);font-size:11px;text-align:center;letter-spacing:.08em;text-transform:uppercase}
-    @media(max-width:760px){.topbar{padding:10px 14px}.brand h1{font-size:17px}.app-grid{grid-template-columns:1fr}.app-card{min-height:310px}.card-icon{margin-bottom:30px}main{width:min(100% - 24px,600px);padding-top:48px}}
-  </style>
+<script src="assets/js/storage.js"></script>
+<script src="assets/js/theme.js" data-page="menu"></script>
+<link rel="stylesheet" href="assets/css/theme-bootstrap.css">
+<link rel="stylesheet" href="assets/css/brand.css">
+<link rel="stylesheet" href="assets/css/menu.css">
+
   <link rel="stylesheet" href="assets/css/imperium-theme.css">
   <link rel="stylesheet" href="assets/css/radial-reveal.css">
 <script src="assets/js/radial-reveal.js"></script>
+<script src="assets/js/components.js"></script>
 <script src="assets/js/game-preference.js"></script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <div class="seal" aria-hidden="true"><img src="assets/icons/icons8-icosahedron-64.png" alt=""></div>
-      <div><h1>Quibbol&rsquo;s RPG Toolkit</h1><small>Herramientas para tus partidas</small></div>
-    </div>
-    <button id="themeToggle" class="theme-toggle" type="button" title="Cambiar a modo claro" aria-label="Cambiar a modo claro"><span aria-hidden="true">☾</span></button>
-  </header>
+<!-- header:begin -->
+<header class="topbar">
+  <div class="brand">
+    <div class="seal" aria-hidden="true"><img src="assets/icons/icons8-icosahedron-64.png" alt=""></div>
+    <div><h1>Quibbol&rsquo;s RPG Toolkit</h1><small>Herramientas para tus partidas</small></div>
+  </div>
+  <button id="themeToggle" class="theme-toggle" type="button" title="Cambiar a modo claro" aria-label="Cambiar a modo claro"><span aria-hidden="true">☾</span></button>
+</header>
+<!-- header:end -->
 
   <main>
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <svg width="0" height="0" class="icon-definitions" aria-hidden="true">
       <symbol id="character-sheet-icon" viewBox="0 0 48 48">
         <path d="M14 5h17l7 7v31H14Z"/><path d="M31 5v8h7M20 22h12M20 29h12M20 36h8"/><circle cx="14" cy="15" r="7"/>
       </symbol>
@@ -186,84 +85,8 @@
   </main>
 
   <footer>Herramientas locales · Los datos permanecen en este navegador</footer>
-  <script>
-    const SHARED_THEME_KEY='quibbolRpgToolkit:theme';
-const LEGACY_SHARED_THEME_KEY='appsRolTheme';
-    const THEME_WINDOW_PREFIX='quibbolRpgToolkit:theme:';
-    const root=document.documentElement;
-    const toggle=document.getElementById('themeToggle');
-
-    function parseThemePreference(raw){
-      if(!raw)return null;
-      try{
-        const value=JSON.parse(raw);
-        if(value&&(value.theme==='dark'||value.theme==='light'))return {theme:value.theme,updatedAt:Number(value.updatedAt)||0};
-      }catch(error){
-        if(raw==='dark'||raw==='light')return {theme:raw,updatedAt:0};
-      }
-      return null;
-    }
-
-    function readThemePreference(fallback='dark'){
-      const urlTheme=new URLSearchParams(location.search).get('theme');
-      if(urlTheme==='dark'||urlTheme==='light'){
-        try{const cleanUrl=new URL(location.href);cleanUrl.searchParams.delete('theme');history.replaceState(null,'',cleanUrl.href);}catch(error){}
-        return urlTheme;
-      }
-      let stored=null;
-      try{stored=parseThemePreference(localStorage.getItem(SHARED_THEME_KEY)??localStorage.getItem(LEGACY_SHARED_THEME_KEY));}catch(error){}
-      const fromWindow=String(window.name||'').startsWith(THEME_WINDOW_PREFIX)
-        ?parseThemePreference(String(window.name).slice(THEME_WINDOW_PREFIX.length))
-        :null;
-      const newest=[stored,fromWindow].filter(Boolean).sort((a,b)=>b.updatedAt-a.updatedAt)[0];
-      return newest?.theme||(fallback==='light'?'light':'dark');
-    }
-
-    function writeThemePreference(theme){
-      const preference={theme:theme==='light'?'light':'dark',updatedAt:Date.now()};
-      const serialized=JSON.stringify(preference);
-      try{localStorage.setItem(SHARED_THEME_KEY,serialized);}catch(error){}
-      try{window.name=THEME_WINDOW_PREFIX+serialized;}catch(error){}
-      return preference.theme;
-    }
-
-    function renderThemeButton(){
-      const dark=root.dataset.theme==='dark';
-      toggle.querySelector('span').textContent=dark?'☾':'☀';
-      const label=dark?'Cambiar a modo claro':'Cambiar a modo oscuro';
-      toggle.title=label;
-      toggle.setAttribute('aria-label',label);
-    }
-
-    function syncSharedTheme(){
-      const sharedTheme=readThemePreference(root.dataset.theme);
-      if(sharedTheme!==root.dataset.theme){
-        writeThemePreference(sharedTheme);
-        root.dataset.theme=sharedTheme;
-        renderThemeButton();
-      }
-    }
-
-    root.dataset.theme=readThemePreference(localStorage.getItem('appsRolMenuTheme'));
-    writeThemePreference(root.dataset.theme);
-    requestAnimationFrame(()=>root.classList.remove('theme-booting'));
-
-    toggle.addEventListener('click',()=>withRadialReveal(()=>{
-      root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';
-      writeThemePreference(root.dataset.theme);
-      renderThemeButton();
-    }));
-    document.querySelectorAll('.app-card').forEach(link=>link.addEventListener('click',()=>{
-      writeThemePreference(root.dataset.theme);
-      const destination=new URL(link.href,location.href);
-      if(destination.protocol==='file:'&&/\/$/.test(destination.pathname))destination.pathname+='index.html';
-      if(destination.protocol==='file:' && !link.dataset.sheet)destination.searchParams.set('game',root.dataset.game);
-      destination.searchParams.set('theme',root.dataset.theme);
-      link.href=destination.href;
-    }));
-    window.addEventListener('pageshow',syncSharedTheme);
-    window.addEventListener('storage',event=>{if(event.key===SHARED_THEME_KEY)syncSharedTheme()});
-    renderThemeButton();
-  </script>
+  <script src="assets/js/vue.runtime.js"></script>
+<script src="assets/js/selectors.js"></script>
+<script src="assets/js/menu.js"></script>
 </body>
 </html>
