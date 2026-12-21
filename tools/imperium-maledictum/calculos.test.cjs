@@ -2,21 +2,27 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const { JSDOM } = require('jsdom');
 const assert = require('node:assert/strict');
 const file = path.resolve(__dirname, '../../systems/imperium-maledictum/character/index.html');
 const html = fs.readFileSync(file, 'utf8');
-const script = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)]
-  .map(match => match[1]).find(code => code.includes('function totalAttribute('));
-assert.ok(script, 'No se encontró la ficha');
-const view = {
-  dataset:{}, setAttribute(){}, querySelector(){}, addEventListener(){},
-  classList:{add(){},remove(){}}
-};
+// Cargar los mismos archivos y en el mismo orden que la ficha.
+const scripts = [...html.matchAll(/<script src="([^"]+)"/g)].map(([,src]) =>
+  new vm.Script(fs.readFileSync(path.resolve(path.dirname(file),src),'utf8'), {filename:src}));
+function runSheet(check) {
+  const {window} = new JSDOM(html);
+  const {document} = window;
+  Object.defineProperty(document,'currentScript',{value:document.querySelector('[data-page]')});
+  const sandbox = vm.createContext({...context,window,document,Element:window.Element});
+  for (const script of scripts) script.runInContext(sandbox);
+  vm.runInContext(check,sandbox);
+  window.close();
+}
 const data = new Map();
 const context = {
   assert, console, crypto:require('node:crypto'), structuredClone,
-  requestAnimationFrame:fn=>fn(), window:{addEventListener(){}},
-  document:{documentElement:view,getElementById:()=>view,querySelectorAll:()=>[],addEventListener(){}},
+  requestAnimationFrame:fn=>fn(),
+  location:{protocol:'file:',search:''}, URLSearchParams,
   localStorage:{getItem:key=>data.get(key)??null,setItem:(key,value)=>data.set(key,value)}
 };
 function checkRules(){
@@ -251,7 +257,7 @@ function checkPatrons(){
   state=original;
   save();
 }
-vm.runInNewContext(script+'\n('+checkPatrons.toString()+')()', {...context});
-vm.runInNewContext(script+'\n('+checkRules.toString()+')()',context);
-vm.runInNewContext(script+'\nassert.equal(totalAttribute("str"),40);', {...context});
+runSheet('('+checkPatrons.toString()+')()');
+runSheet('('+checkRules.toString()+')()');
+runSheet('assert.equal(totalAttribute("str"),40);');
 console.log('Imperium Maledictum · cálculos y recarga correctos');

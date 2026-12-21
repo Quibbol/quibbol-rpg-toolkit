@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "none",
+    "moduleResolution": "node",
+    "moduleDetection": "legacy",
+    "rootDir": "src/shared",
+    "outDir": "assets/js",
+    "strict": true,
+    "alwaysStrict": false,
+    "noEmitOnError": true,
+    "types": [],
+    "newLine": "lf"
+  },
+  "include": ["src/shared/**/*.ts"]
+}
